@@ -3,12 +3,12 @@ import Banner from "../../Conponent/Header/Banner/Banner";
 import CardDonations from "../../Conponent/CardDonations/CardDonations";
 
 const Home = () => {
-    const donation = useLoaderData();
+    const donations = useLoaderData();
     // console.log(donation);
     return (
         <div>
             <Banner></Banner>
-            <CardDonations donation={donation}></CardDonations>
+            <CardDonations donations={donations}></CardDonations>
         </div>
     );
 };

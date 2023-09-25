@@ -1,6 +1,6 @@
 const Banner = () => {
     return (
-        <div>
+        <div className="h-[600px]">
             <div className="hero h-[70vh]" style={{backgroundImage: 'url(https://i.ibb.co/nPktXDp/banner.png)'}}>
                 <div className="hero-overlay bg-opacity-80"></div>
                 <div className="hero-content text-center text-neutral-content">
