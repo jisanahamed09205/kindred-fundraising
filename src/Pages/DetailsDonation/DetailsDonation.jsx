@@ -1,7 +1,38 @@
+import swal from "sweetalert";
 
 const DetailsDonation = ({card}) => {
 
-    const {id,picture,title,category,category_bg,card_bg,text_button_bg,description,price} = card || {}
+    const {id,picture,title,text_button_bg,description,price} = card || {}
+
+    const handleAddDonation = () =>{
+        // console.log(card);
+
+        const addDonatesArray = [];
+
+        const donateItem = JSON.parse(localStorage.getItem('donates'));
+
+        if(!donateItem){
+            addDonatesArray.push(card)
+            swal("Good job!", "Your Donation Successfully!", "success");
+            localStorage.setItem('donates',JSON.stringify(addDonatesArray));
+        }
+        else{
+            swal("Good job!", "Your Donation Successfully!", "success");
+            const isExits = donateItem.find((card)=>card.id === id)
+            // console.log(isExits);
+            if(!isExits){
+                addDonatesArray.push(...donateItem,card)
+                localStorage.setItem('donates',JSON.stringify(addDonatesArray));
+                
+            }
+            else{
+                swal("Error!", "Already Exist!", "warning");
+            }
+
+            
+        }
+    }
+
     return (
         <div>
             {/* <ul>
@@ -14,12 +45,12 @@ const DetailsDonation = ({card}) => {
             </ul> */}
 
 
-<div className="image_wrapper hero min-h-screen" style={{backgroundImage:`url(${picture})`}}>
+<div className="image_wrapper hero h-96 md:min-h-screen" style={{backgroundImage:`url(${picture})`}}>
                 <div className="overlay overlay_1 text-neutral-content">
-                    <button style={{backgroundColor:text_button_bg}} className="btn normal-case text-white border-none">Donate ${price}</button>
+                    <button onClick={handleAddDonation} style={{backgroundColor:text_button_bg}} className="btn normal-case text-white border-none">Donate ${price}</button>
                 </div>
             </div>
-            <h1 className="mt-14 text-5xl font-bold">{title}</h1>
+            <h1 className="mt-14 text-2xl md:text-5xl font-bold">{title}</h1>
             <p className="mt-6 mb-32">{description}</p>
 
             {/* <div className="hero min-h-screen bg-base-200">
