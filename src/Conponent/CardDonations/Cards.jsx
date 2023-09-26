@@ -8,21 +8,14 @@ const Cards = ({donation}) => {
 
     return (
         <div>
-            <Link to='' >
-                <div className="relative flex  flex-col rounded-xl bg-white bg-clip-border text-gray-700 shadow-md">
-                    <div className="relative h-96 lg:h-[283px] overflow-hidden rounded-t-xl bg-white bg-clip-border text-gray-700">
-                        <img
-                        src={picture}
-                        className="h-full w-full lg:h-[194px] lg:w-[312px] object-cover"
-                        />
-                    </div>
-                    <div className="p-6">
-                        <p className="block font-sans text-sm font-medium leading-relaxed text-blue-gray-900 antialiased">
-                            <small>{category}</small>
-                        </p>
-                        <p className="block font-sans font-normal leading-normal antialiased">{title}                        </p>
-                    </div>
+            <Link to={`/donations/${id}`}>
+            <div style={{backgroundColor:card_bg}} className="card card-compact w-[500px] md:w-full h-[283px] bg-base-100 shadow-xl">
+                <figure><img className="h-[194px]" src={picture} alt="Shoes" /></figure>
+                <div className="card-body">
+                    <p><small style={{color:text_button_bg,backgroundColor:category_bg}}>{category}</small></p>
+                    <h2 style={{color:text_button_bg}} className="card-title">{title}</h2>
                 </div>
+            </div>
             </Link>
         </div>
     );

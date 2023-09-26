@@ -4,6 +4,7 @@ import Home from "../Pages/Home/Home";
 import Donation from "../Pages/Donation/Donation";
 import Statistics from "../Pages/Statistics/Statistics";
 import ErrorPage from "../Pages/ErrorPage/ErrorPage";
+import SingleCard from "../Pages/SingleCard/SingleCard";
 
 const createMyRoute = createBrowserRouter([
     {
@@ -14,7 +15,7 @@ const createMyRoute = createBrowserRouter([
             {
                 path: '/',
                 element:<Home></Home>,
-                loader: () => fetch('donation.json')
+                loader: () => fetch('/donation.json')
             },
             {
                 path: '/donation',
@@ -23,6 +24,11 @@ const createMyRoute = createBrowserRouter([
             {
                 path: '/statistics',
                 element: <Statistics></Statistics>
+            },
+            {
+                path: '/donations/:id',
+                element: <SingleCard></SingleCard>,
+                loader: () => fetch('/donation.json')
             }
         ]
     }
