@@ -32,28 +32,7 @@ const DetailsDonation = ({card}) => {
             
         }
     }
-
-    return (
-        <div>
-            {/* <ul>
-                <li className="image_wrapper">
-                    <img src="https://i.ibb.co/nmpdDHL/water-1.jpg" alt="" />
-                    <div className="overlay overlay_1">
-                        <button className=" btn btn-primary ">Click me</button> 
-                    </div>
-                </li>
-            </ul> */}
-
-
-<div className="image_wrapper hero h-96 md:min-h-screen" style={{backgroundImage:`url(${picture})`}}>
-                <div className="overlay overlay_1 text-neutral-content">
-                    <button onClick={handleAddDonation} style={{backgroundColor:text_button_bg}} className="btn normal-case text-white border-none">Donate ${price}</button>
-                </div>
-            </div>
-            <h1 className="mt-14 text-2xl md:text-5xl font-bold">{title}</h1>
-            <p className="mt-6 mb-32">{description}</p>
-
-            {/* <div className="hero min-h-screen bg-base-200">
+                {/* <div className="hero min-h-screen bg-base-200">
                 <div className="hero-content">
                     <div>
                         <img className="lg:h-[700px] w-full rounded-lg" src="https://i.ibb.co/nmpdDHL/water-1.jpg" alt="" />
@@ -67,6 +46,25 @@ const DetailsDonation = ({card}) => {
                     </div>
                 </div>
             </div> */}
+
+            {/* <ul>
+                <li className="image_wrapper">
+                    <img src="https://i.ibb.co/nmpdDHL/water-1.jpg" alt="" />
+                    <div className="overlay overlay_1">
+                        <button className=" btn btn-primary ">Click me</button> 
+                    </div>
+                </li>
+            </ul> */}
+
+    return (
+        <div>
+            <div className="image_wrapper hero h-96 md:min-h-screen" style={{backgroundImage:`url(${picture})`}}>
+                <div className="overlay overlay_1 text-neutral-content">
+                    <button onClick={handleAddDonation} style={{backgroundColor:text_button_bg}} className="btn normal-case text-white border-none">Donate ${price}</button>
+                </div>
+            </div>
+            <h1 className="mt-14 text-2xl md:text-5xl font-bold">{title}</h1>
+            <p className="mt-6 mb-32">{description}</p>
         </div>
     );
 };
