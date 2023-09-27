@@ -1,33 +1,31 @@
 import { useLoaderData } from "react-router-dom";
-// import Banner from "../../Conponent/Header/Banner/Banner";
 import CardDonations from "../../Conponent/CardDonations/CardDonations";
 import { useState } from "react";
 
 const Home = () => {
     const donations = useLoaderData();
     // console.log(donation);
-    const [fullCampaigns, setFullCampaignes] = useState(donations);
-    const [searchValue,setSearchValue] = useState(donations);
-    const handleSearch = (e) => {
-        const search = document.getElementById("searchInput").value;
+    const [allCards, setAllCards] = useState(donations);
+    const [searched,setSearched] = useState(donations);
+    const handleCategorySearch = (e) => {
+        const search = document.getElementById("searchedText").value;
         // console.log(search);
         e.preventDefault();
         if(search.length) {
-            const filterCampaigns = fullCampaigns.filter(
-                (campaign) => campaign.category.toLowerCase() === search.toLowerCase()
+            const filterCard = allCards.filter(
+                (card) => card.category.toLowerCase() === search.toLowerCase()
             );
-            if(filterCampaigns){
-                setSearchValue(filterCampaigns);
+            if(filterCard){
+                setSearched(filterCard);
             }
         }
         else{
-            setSearchValue(fullCampaigns);
+            setSearched(allCards);
         }
         // console.log('Hi ami handle search e cap dece');
     };
 
-    // const emptyCampaigns = [];
-    // emptyCampaigns.push (...donations);
+
 
 
 
@@ -41,20 +39,18 @@ const Home = () => {
                             <h1 className="mt-5 text-xl md:text-2xl font-semibold">I Grow By Helping People In Need</h1>
                             <div  className="w-full max-w-xl flex mx-auto p-20 text-xl">
                                 <input
-                                    id='searchInput'
+                                    id='searchedText'
                                     type="text"
                                     className="w-full outline-none shadow-2xl md:w-96 placeholder-gray-400 text-gray-900 rounded-l-lg p-4"
                                     placeholder="Search here"
-                                    // onChange={search}
-                                    // value={query}
                                 />
-                                <button onClick={handleSearch} className="bg-[#FF444A] text-white rounded-r-lg p-4">Search</button>
+                                <button onClick={handleCategorySearch} className="bg-[#FF444A] text-white rounded-r-lg p-4">Search</button>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
-            <CardDonations searchValue={searchValue}></CardDonations>
+            <CardDonations searched={searched}></CardDonations>
         </div>
     );
 };

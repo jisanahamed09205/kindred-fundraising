@@ -33,14 +33,9 @@ const Donation = () => {
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                         {
                             donation?.slice(0,showAll).map(card=> <DonateCard key={card.id} card={card}></DonateCard>)
-                            // showAll ? donation?.map(card=> <DonateCard key={card.id} card={card}></DonateCard>)
-                            // : donation?.slice(0,4).map(card=> <DonateCard key={card.id} card={card}></DonateCard>)
                         }
                     </div>
 
-                    {/* <div>
-                        <button onClick={()=>setShowAll(!showAll)} className="px-5 py-2 rounded-lg text-white bg-green-600 block mx-auto" >See All</button>
-                    </div> */}
                     {donation.length > 4 && <div className={showAll === donation.length && 'hidden'}>
                         <button onClick={()=>setShowAll(donation.length)} className="px-5 py-2 rounded-lg text-white bg-green-600 block mx-auto" >See All</button>
                     </div>}

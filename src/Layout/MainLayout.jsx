@@ -17,7 +17,7 @@ const MainLayout = () => {
             document.title = `Donation Campaign  ${(loc.pathname.replace("/","-"))}`
         }
 
-        console.log(loc.pathname);
+        // console.log(loc.pathname);
     },[loc.pathname])
 
 
