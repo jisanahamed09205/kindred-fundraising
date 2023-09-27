@@ -1,8 +1,12 @@
+import PieArt from "./PieChart";
+
 
 const Statistics = () => {
+
+
     return (
         <div>
-            Statistics
+            <PieArt></PieArt>
         </div>
     );
 };

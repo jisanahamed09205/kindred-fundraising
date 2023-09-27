@@ -21,7 +21,7 @@ const Donation = () => {
     },[])
     // console.log(donation);
 
-    console.log(showAll);
+    // console.log(showAll);
 
 
     return (
@@ -41,9 +41,9 @@ const Donation = () => {
                     {/* <div>
                         <button onClick={()=>setShowAll(!showAll)} className="px-5 py-2 rounded-lg text-white bg-green-600 block mx-auto" >See All</button>
                     </div> */}
-                    <div className={showAll === donation.length && 'hidden'}>
+                    {donation.length > 4 && <div className={showAll === donation.length && 'hidden'}>
                         <button onClick={()=>setShowAll(donation.length)} className="px-5 py-2 rounded-lg text-white bg-green-600 block mx-auto" >See All</button>
-                    </div>
+                    </div>}
                 </div>
             }
         </div>
