@@ -25,7 +25,7 @@ const Statistics = () => {
         { name: 'Total Donation', value: remaining },
         { name: 'Your Donation', value: donates },
     ];
-    const COLORS = ['#00C49F','#FF444A'];
+    const COLORS = ['#FF444A','#00C49F'];
 
     const RADIAN = Math.PI / 180;
     const renderCustomizedLabel = ({ cx, cy, midAngle, innerRadius, outerRadius, percent, index }) => {
@@ -60,6 +60,12 @@ const Statistics = () => {
                 </Pie>
                 </PieChart>
             </ResponsiveContainer>
+            <div className='flex gap-5 justify-center items-center'>
+                <p>Your Donations</p>
+                <p className='bg-[#00C49F] text-[#00C49F] rounded'>-------------</p>
+                <p>Total Donations</p>
+                <p className='bg-[#FF444A] text-[#FF444A] rounded'>-------------</p>
+            </div>
             
         </div>
     );
