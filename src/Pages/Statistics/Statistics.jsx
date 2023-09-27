@@ -1,13 +1,16 @@
 import React, { PureComponent } from 'react';
+import { useLoaderData } from 'react-router-dom';
 import { PieChart, Pie, Sector, Cell, ResponsiveContainer } from 'recharts';
 
 
-const Statistics = (donation) => {
+
+const Statistics = () => {
+    const donation = useLoaderData();
     // console.log(donation);
 
     const totalDonates = donation;
     const mineDonates = JSON.parse(localStorage.getItem('donates'));
-
+    //  console.log(mineDonates);
     let remaining = 0;
     let donates;
     if(mineDonates){
