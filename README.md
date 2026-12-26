@@ -1,12 +1,32 @@
-# Add at least 3 Project features ??
+# Kindred
 
-**1. Home Page :** This page first a nice looking navbar and a banner. At ta down there 3 category 12 cards are organised by dynamic color and bottom of this page a footer added . Banner have a interesting search bar where i can easily search by name card category and the search bar show me searched items only. When we click any card it will open clicked card details page there have a lots of information about clicked card and the details page also have a donate button for donate needed people.
+A donation campaign demo, rebuilt from a React assignment. All campaigns are sample data; no payments are taken.
 
+## Features
 
-**Donation Page :** There listed the item of where i am donate. This will be shown list of donated list and there a amazing button its power is when you donate more then 4 card it will show a see all button and when click it then it will show all the donate card and the button vanished.
+Search by name or category, budget slider, category filter, sorting, saved campaigns, demo donations with confirmation and duplicate protection, giving history with "See all", statistics, dark mode, loading/empty/error/404 states.
 
+## Stack
 
-**Statistics :** This page page most wonderful page the have a pie chart it will show a chart it will show the percentage of donation Red color shown Total Donations and Green show Mine Donations.
+React, React Router, Vite, plain CSS.
 
+- Tailwind and DaisyUI removed: one small stylesheet gives a custom look.
+- Recharts replaced by a CSS donut, SweetAlert by the native `<dialog>`.
+- ESLint setup dropped for now.
 
-**Extra :** I am use Footer, dynamic Title name shown. This dynamic title give my website more beautiful and its looks profession and why i am use Footer because of every profession website must have footer. so my web site more looking good and professional thats why i am use this.
+## Setup
+
+Needs Node 22.22+. No environment variables.
+`npm install`, then `npm run dev`, `npm test`, `npm run build`.
+Deploy on Vercel: import the repository (framework preset Vite) and deploy. `vercel.json` lets page refreshes work.
+
+## Code, explained for interviews
+
+- `src/lib.js`: pure functions for filtering and safe storage parsing, so they are easy to test.
+- `src/main.jsx`: `Layout` fetches the data once and shares it through context; each route is a small component.
+- `useSaved`: state that is kept in localStorage. It also reads the old site's format.
+- Trade-off: with no backend, history lives only in the browser.
+
+## Not done yet
+
+Login and profile, notifications, admin panel.
